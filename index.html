@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MCQ Test App</title>
+  <style>
+    body { font-family: Arial; background:#f4f4f4; padding:20px; }
+    .container { max-width:700px; margin:auto; background:#fff; padding:20px; border-radius:10px; }
+    .question { font-size:18px; margin-bottom:10px; }
+    .option { margin:5px 0; padding:5px; border-radius:5px; }
+    .correct { background-color: #c8f7c5; }
+    .wrong { background-color: #f7c5c5; }
+    button { padding:10px 15px; margin-top:10px; cursor:pointer; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>MCQ Test</h2>
+
+  <div id="quiz"></div>
+  <button onclick="nextQuestion()">Next</button>
+  <h3 id="result"></h3>
+</div>
+
+<script>
+let questions = [
+  {
+    question: "भारत का पहला राष्ट्रीय उद्यान कौन सा है?",
+    options: ["काजीरंगा", "जिम कॉर्बेट", "रणथंभौर", "गिर"],
+    answer: "जिम कॉर्बेट"
+  },
+  {
+    question: "जिम कॉर्बेट राष्ट्रीय उद्यान किस राज्य में है?",
+    options: ["उत्तर प्रदेश", "उत्तराखंड", "बिहार", "असम"],
+    answer: "उत्तराखंड"
+  },
+  {
+    question: "काजीरंगा राष्ट्रीय उद्यान किसके लिए प्रसिद्ध है?",
+    options: ["बाघ", "शेर", "एक सींग वाला गैंडा", "हाथी"],
+    answer: "एक सींग वाला गैंडा"
+  },
+  {
+    question: "गिर राष्ट्रीय उद्यान किसके लिए प्रसिद्ध है?",
+    options: ["एशियाई शेर", "बाघ", "गैंडा", "हिरण"],
+    answer: "एशियाई शेर"
+  },
+  {
+    question: "रणथंभौर राष्ट्रीय उद्यान किस राज्य में है?",
+    options: ["गुजरात", "मध्य प्रदेश", "राजस्थान", "बिहार"],
+    answer: "राजस्थान"
+  },
+  {
+    question: "सुंदरबन राष्ट्रीय उद्यान कहाँ स्थित है?",
+    options: ["ओडिशा", "पश्चिम बंगाल", "केरल", "असम"],
+    answer: "पश्चिम बंगाल"
+  },
+  {
+    question: "भारत में राष्ट्रीय उद्यानों की संख्या लगभग कितनी है?",
+    options: ["50", "75", "106", "150"],
+    answer: "106"
+  },
+  {
+    question: "कान्हा राष्ट्रीय उद्यान किस राज्य में स्थित है?",
+    options: ["छत्तीसगढ़", "मध्य प्रदेश", "झारखंड", "ओडिशा"],
+    answer: "मध्य प्रदेश"
+  },
+  {
+    question: "पेरियार राष्ट्रीय उद्यान किस राज्य में है?",
+    options: ["तमिलनाडु", "केरल", "कर्नाटक", "आंध्र प्रदेश"],
+    answer: "केरल"
+  },
+  {
+    question: "भारत का सबसे बड़ा राष्ट्रीय उद्यान कौन सा है?",
+    options: ["हेमिस", "काजीरंगा", "कॉर्बेट", "गिर"],
+    answer: "हेमिस"
+  },
+  {
+    question: "हेमिस राष्ट्रीय उद्यान किस राज्य/केंद्र शासित प्रदेश में है?",
+    options: ["हिमाचल प्रदेश", "लद्दाख", "उत्तराखंड", "जम्मू-कश्मीर"],
+    answer: "लद्दाख"
+  },
+  {
+    question: "दुधवा राष्ट्रीय उद्यान किस राज्य में है?",
+    options: ["बिहार", "उत्तर प्रदेश", "झारखंड", "मध्य प्रदेश"],
+    answer: "उत्तर प्रदेश"
+  },
+  {
+    question: "बांधवगढ़ राष्ट्रीय उद्यान किसके लिए प्रसिद्ध है?",
+    options: ["शेर", "गैंडा", "बाघ", "हाथी"],
+    answer: "बाघ"
+  },
+  {
+    question: "नंदा देवी राष्ट्रीय उद्यान किस राज्य में है?",
+    options: ["हिमाचल प्रदेश", "उत्तराखंड", "सिक्किम", "अरुणाचल प्रदेश"],
+    answer: "उत्तराखंड"
+  },
+  {
+    question: "साइलेंट वैली राष्ट्रीय उद्यान किस राज्य में है?",
+    options: ["तमिलनाडु", "केरल", "कर्नाटक", "गोवा"],
+    answer: "केरल"
+  },
+  {
+    question: "भारत में राष्ट्रीय उद्यानों की स्थापना किस उद्देश्य से की जाती है?",
+    options: ["पर्यटन", "उद्योग", "वन्यजीव संरक्षण", "खेती"],
+    answer: "वन्यजीव संरक्षण"
+  },
+  {
+    question: "मानस राष्ट्रीय उद्यान किस राज्य में स्थित है?",
+    options: ["असम", "मेघालय", "नागालैंड", "त्रिपुरा"],
+    answer: "असम"
+  },
+  {
+    question: "केवलादेव राष्ट्रीय उद्यान किसके लिए प्रसिद्ध है?",
+    options: ["बाघ", "पक्षी", "गैंडा", "शेर"],
+    answer: "पक्षी"
+  },
+  {
+    question: "केवलादेव राष्ट्रीय उद्यान किस राज्य में है?",
+    options: ["गुजरात", "राजस्थान", "मध्य प्रदेश", "उत्तर प्रदेश"],
+    answer: "राजस्थान"
+  },
+  {
+    question: "भारत में राष्ट्रीय उद्यान किस अधिनियम के तहत बनाए जाते हैं?",
+    options: ["पर्यावरण संरक्षण अधिनियम", "वन्यजीव संरक्षण अधिनियम 1972", "वन अधिनियम 1980", "जल अधिनियम"],
+    answer: "वन्यजीव संरक्षण अधिनियम 1972"
+  }
+];
+
+let current = 0;
+let score = 0;
+
+function showQuestion() {
+  if (current >= questions.length) {
+    document.getElementById('quiz').innerHTML = '';
+    document.getElementById('result').innerText = "Your Score: " + score + "/" + questions.length;
+    return;
+  }
+
+  let q = questions[current];
+  let html = `<div class='question'>${q.question}</div>`;
+  q.options.forEach(opt => {
+    html += `<div class='option'><input type='radio' name='opt' value='${opt}' onclick='checkAnswer(this)'> ${opt}</div>`;
+  });
+  document.getElementById('quiz').innerHTML = html;
+}
+
+function checkAnswer(selectedOption){
+  let options = document.querySelectorAll('.option');
+  let correctAnswer = questions[current].answer;
+
+  options.forEach(optDiv => {
+    let text = optDiv.innerText.trim();
+    if(text === correctAnswer){
+      optDiv.classList.add('correct');
+    }
+  });
+
+  if(selectedOption.value !== correctAnswer){
+    selectedOption.parentElement.classList.add('wrong');
+  } else {
+    score++;
+  }
+}
+
+function nextQuestion() {
+  current++;
+  showQuestion();
+}
+
+// auto start
+showQuestion();
+</script>
+
+</body>
+</html>
